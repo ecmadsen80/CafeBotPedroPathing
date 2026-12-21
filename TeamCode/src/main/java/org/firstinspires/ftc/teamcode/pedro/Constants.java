@@ -4,6 +4,7 @@ import com.pedropathing.algorithm.Foresight;
 import com.pedropathing.algorithm.ForesightConfig;
 import com.pedropathing.controllers.Controller;
 import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Matrix;
 import com.pedropathing.math.Vector2D;
 import com.pedropathing.revhub.drivetrains.CoaxialPodConfig;
 import com.pedropathing.revhub.drivetrains.Swerve;
@@ -40,18 +41,40 @@ public class Constants {
 
     public static PinpointConfig pinpointConfig = new PinpointConfig(
             c -> {
-                c.name.set("pinpoint");
+                c.name.set("odo");
                 c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
-                c.xPodOffset.set(0.0);
-                c.yPodOffset.set(0.0);
-                c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
-                c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
+                c.xPodOffset.set(-6.381);
+                c.yPodOffset.set(0.526);
+                c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
+                c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
                 c.globalDistanceUnit.set(DistanceUnit.INCH);
                 c.offsetUnits.set(DistanceUnit.INCH);
             }
     );
 
-    public static ForesightConfig foresightConfig = new ForesightConfig(c -> {});
+    public static ForesightConfig foresightConfig = new ForesightConfig(
+            c -> {
+                Controller forwardController = Controller.proportional(0.1);
+                Controller strafeController = Controller.proportional(0.1);
+
+                c.forwardTranslational.set(Controller.piecewise(forwardController).put(2.5, forwardController));
+                c.strafeTranslational.set(Controller.piecewise(strafeController).put(2.5, strafeController));
+
+                c.coast.set(Controller.proportionalFeedforward(0.01));
+                c.brake.set(Controller.proportionalFeedforward(0.01));
+
+                c.headingFeedback.set(Controller.proportional(1.0));
+                c.headingBrakeCoefficients.set(Vector2D.cartesian(1.0, 1.0));
+
+                c.linearBrakeCoefficients.set(Matrix.diag(1.0, 1.0));
+                c.quadraticBrakeCoefficients.set(Matrix.diag(1.0, 1.0));
+
+                c.maxAchievableForwardVelocity.set(30.0);
+                c.maxAchievableStrafeVelocity.set(30.0);
+                c.naturalForwardDeceleration.set(10.0);
+                c.naturalStrafeDeceleration.set(10.0);
+            }
+    );
 
     // Left Pod Configuration (servoEncoderName refers to your AS5600 device name in Robot Configuration)
     public static CoaxialPodConfig leftPod = new CoaxialPodConfig(
@@ -60,11 +83,13 @@ public class Constants {
                 c.motorName.set("left_drive");
                 c.servoName.set("left_turn");
                 c.servoEncoderName.set("as5600Left");
-                c.podOffset.set(Vector2D.cartesian(0, 6.0));
-                c.turnController.set(Controller.pid(0.3, 0, 0.005)
-                        .plus(Controller.proportionalFeedforward(0)));
+                //c.encoderReversed.set(true); // Change from false (default) to true
+                c.angleOffsetRad.set(3.033);
+                c.podOffset.set(Vector2D.cartesian(-5.5, 7.5));
+                c.turnController.set(Controller.pid(2, 0, 0.06)
+                        .plus(Controller.proportionalFeedforward(0.1)));
                 c.driveDirection.set(DcMotorSimple.Direction.FORWARD);
-                c.servoDirection.set(DcMotorSimple.Direction.FORWARD);
+                c.servoDirection.set(DcMotorSimple.Direction.REVERSE);
             }
     );
 
@@ -75,11 +100,13 @@ public class Constants {
                 c.motorName.set("right_drive");
                 c.servoName.set("right_turn");
                 c.servoEncoderName.set("as5600Right");
-                c.podOffset.set(Vector2D.cartesian(0, -6.0));
-                c.turnController.set(Controller.pid(0.3, 0, 0.005)
-                        .plus(Controller.proportionalFeedforward(0)));
+                //c.encoderReversed.set(true); // Change from false (default) to true
+                c.angleOffsetRad.set(2.844);
+                c.podOffset.set(Vector2D.cartesian(-5.5, -7.5));
+                c.turnController.set(Controller.pid(2, 0, 0.06)
+                        .plus(Controller.proportionalFeedforward(0.1)));
                 c.driveDirection.set(DcMotorSimple.Direction.FORWARD);
-                c.servoDirection.set(DcMotorSimple.Direction.FORWARD);
+                c.servoDirection.set(DcMotorSimple.Direction.REVERSE);
             }
     );
 }

@@ -16,6 +16,7 @@ import com.pedropathing.utils.Angle;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import java.util.Map;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -298,9 +299,16 @@ class TestsLocalization extends TuningOpMode<Boolean> {
         localizer.setPose(Pose.zero());
 
         while (opModeIsActive()) {
-            drivetrain.drive(new DrivePowers(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x), true);
+            drivetrain.drive(new DrivePowers(gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x), true);
             localizer.update();
             telemetry.addData("Pose", localizer.pose());
+
+
+            // Stream raw swerve pod angles to telemetry and web dashboard
+            Map<String, Object> debugData = drivetrain.debug();
+            for (Map.Entry<String, Object> entry : debugData.entrySet()) {
+                telemetry.addData(entry.getKey(), entry.getValue());
+            }
             telemetry.update();
         }
         return true;
@@ -462,7 +470,7 @@ class TestsDriving extends TuningOpMode<Boolean> {
         Drivetrain drivetrain = drivetrainFunction.apply(hardwareMap);
         waitForStart();
         while (opModeIsActive()) {
-            drivetrain.drive(new DrivePowers(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x), true);
+            drivetrain.drive(new DrivePowers(gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x), true);
         }
         return true;
     }

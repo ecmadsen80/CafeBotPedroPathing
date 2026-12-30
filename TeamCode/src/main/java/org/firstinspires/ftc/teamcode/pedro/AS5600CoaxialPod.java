@@ -56,21 +56,25 @@ public class AS5600CoaxialPod implements SwervePod {
 
     @Override
     public double adjustThetaForEncoder(double wheelTheta) {
-        double t = config.encoderReversed.get() ? wheelTheta : (2 * Math.PI - wheelTheta);
-        t += Math.PI / 2.0;
+        double t = config.encoderReversed.get()
+                ? wheelTheta - Math.PI / 2.0
+                : Math.PI / 2.0 - wheelTheta;
         return Angle.normalize(t);
     }
 
     @Override
     public void move(double targetAngleRad, double drivePower, boolean ignoreAngleChanges) {
-        boolean encoderReversed = config.encoderReversed.get();
+        // boolean encoderReversed = config.encoderReversed.get();
 
         double actualRad = getAngleAfterOffsetRad();
         actualRad = Angle.normalize(actualRad);
-
+/*
         double desiredRad = encoderReversed ? targetAngleRad : (2 * Math.PI - targetAngleRad);
         desiredRad += Math.PI / 2.0;
         desiredRad = Angle.normalize(desiredRad);
+
+ */
+        double desiredRad = adjustThetaForEncoder(targetAngleRad);
 
         double mag = Angle.smallestDifference(actualRad, desiredRad);
         double dir = Angle.turnDirection(actualRad, desiredRad);

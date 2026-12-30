@@ -64,10 +64,10 @@ public class Constants {
                 c.brake.set(Controller.proportionalFeedforward(0.01));
 
                 c.headingFeedback.set(Controller.proportional(1.0));
-                c.headingBrakeCoefficients.set(Vector2D.cartesian(1.0, 1.0));
+                c.headingBrakeCoefficients.set(Vector2D.cartesian(0.1, 0.01));
 
-                c.linearBrakeCoefficients.set(Matrix.diag(1.0, 1.0));
-                c.quadraticBrakeCoefficients.set(Matrix.diag(1.0, 1.0));
+                c.linearBrakeCoefficients.set(Matrix.diag(0.1, 0.1));
+                c.quadraticBrakeCoefficients.set(Matrix.diag(0.001, 0.001));
 
                 c.maxAchievableForwardVelocity.set(30.0);
                 c.maxAchievableStrafeVelocity.set(30.0);
@@ -83,9 +83,9 @@ public class Constants {
                 c.motorName.set("left_drive");
                 c.servoName.set("left_turn");
                 c.servoEncoderName.set("as5600Left");
-                //c.encoderReversed.set(true); // Change from false (default) to true
-                c.angleOffsetRad.set(3.033);
-                c.podOffset.set(Vector2D.cartesian(-5.5, 7.5));
+                c.encoderReversed.set(true); // Change from false (default) to true
+                c.angleOffsetRad.set(6.144);
+                c.podOffset.set(Vector2D.cartesian(-5.5, -7.5));
                 c.turnController.set(Controller.pid(2, 0, 0.06)
                         .plus(Controller.proportionalFeedforward(0.1)));
                 c.driveDirection.set(DcMotorSimple.Direction.FORWARD);
@@ -100,9 +100,9 @@ public class Constants {
                 c.motorName.set("right_drive");
                 c.servoName.set("right_turn");
                 c.servoEncoderName.set("as5600Right");
-                //c.encoderReversed.set(true); // Change from false (default) to true
-                c.angleOffsetRad.set(2.844);
-                c.podOffset.set(Vector2D.cartesian(-5.5, -7.5));
+                c.encoderReversed.set(true); // Change from false (default) to true
+                c.angleOffsetRad.set(5.969);
+                c.podOffset.set(Vector2D.cartesian(-5.5, 7.5));
                 c.turnController.set(Controller.pid(2, 0, 0.06)
                         .plus(Controller.proportionalFeedforward(0.1)));
                 c.driveDirection.set(DcMotorSimple.Direction.FORWARD);

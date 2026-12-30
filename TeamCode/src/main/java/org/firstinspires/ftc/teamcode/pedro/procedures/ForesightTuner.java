@@ -21,7 +21,7 @@ import static com.pedropathing.utils.Utils.linearFit;
 import static com.pedropathing.utils.Utils.quadraticFit;
 
 public class ForesightTuner extends Procedure {
-    private static final double MAX_HEADING_KP = 5;
+    private static final double MAX_HEADING_KP = 6;
     private static final double MAX_TRANSLATIONAL_KP = 3;
 
     Function<HardwareMap, Localizer> localizerFunction;
